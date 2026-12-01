@@ -1,0 +1,62 @@
+name: "Device Approval Security Gateway"
+version: "1.0.0"
+slug: "device_approval_gateway"
+description: "Fail-closed cryptographic device approval reverse proxy and enrollment gateway for Home Assistant."
+url: "https://github.com/nevo8102/Device-Approval-Manager"
+arch:
+  - aarch64
+  - amd64
+  - armv7
+init: false
+startup: system
+boot: auto
+hassio_api: true
+hassio_role: default
+homeassistant_api: true
+map:
+  - addon_config:rw
+ports:
+  8099/tcp: 8099
+  8443/tcp: 8443
+  8098/tcp: null
+ports_description:
+  8099/tcp: "HTTP Security Gateway proxy port (point Cloudflare Tunnel here)"
+  8443/tcp: "Optional HTTPS/mTLS Security Gateway port (direct LAN & Companion App .p12 mTLS)"
+  8098/tcp: "Internal HMAC-authenticated Control API port (keep null/unexposed on host unless needed)"
+options:
+  upstream_ha_url: "http://homeassistant:8123"
+  proxy_listen_host: "0.0.0.0"
+  proxy_listen_port: 8099
+  enable_mtls_listener: true
+  mtls_listen_port: 8443
+  control_listen_host: "0.0.0.0"
+  control_listen_port: 8098
+  control_api_secret: ""
+  base_domain: ""
+  trusted_downstream_proxies:
+    - "127.0.0.1/32"
+    - "172.30.32.0/23"
+  rate_limit_requests_per_minute: 300
+  rate_limit_unauth_per_minute: 30
+  rate_limit_enrollments_per_15min: 5
+  session_proof_ttl_seconds: 900
+  notify_ha_directly: true
+  log_level: "info"
+schema:
+  upstream_ha_url: str
+  proxy_listen_host: str
+  proxy_listen_port: port
+  enable_mtls_listener: bool
+  mtls_listen_port: port
+  control_listen_host: str
+  control_listen_port: port
+  control_api_secret: password?
+  base_domain: str?
+  trusted_downstream_proxies:
+    - str
+  rate_limit_requests_per_minute: int(30,10000)
+  rate_limit_unauth_per_minute: int(5,1000)
+  rate_limit_enrollments_per_15min: int(1,100)
+  session_proof_ttl_seconds: int(60,86400)
+  notify_ha_directly: bool
+  log_level: list(debug|info|warning|error)

@@ -1,0 +1,60 @@
+approve_device:
+  name: Approve Device Permanently
+  description: Permanently approve a pending or blocked device on the Security Gateway.
+  fields:
+    device_id:
+      name: Device ID
+      description: Unique cryptographic device ID (e.g. dev_...).
+      required: true
+      example: "dev_9f8b7a6c5d4e3f2a1b0c9d8e7f6a5b4c"
+      selector:
+        text:
+
+reject_device:
+  name: Reject Device
+  description: Block a pending device request permanently.
+  fields:
+    device_id:
+      name: Device ID
+      description: Unique cryptographic device ID.
+      required: true
+      selector:
+        text:
+
+revoke_device:
+  name: Revoke Device Access
+  description: Immediately revoke an approved device and terminate its active WebSocket sessions.
+  fields:
+    device_id:
+      name: Device ID
+      description: Unique cryptographic device ID.
+      required: true
+      selector:
+        text:
+
+rename_device:
+  name: Rename Device
+  description: Update the friendly display name of a tracked device.
+  fields:
+    device_id:
+      name: Device ID
+      required: true
+      selector:
+        text:
+    device_name:
+      name: Device Name
+      required: true
+      example: "Kitchen Wall Tablet"
+      selector:
+        text:
+
+enroll_mobile_device:
+  name: Enroll Mobile Companion App Device
+  description: Create an approved Mobile Companion App device and issue mTLS / capability subdomain credentials.
+  fields:
+    device_name:
+      name: Mobile Device Name
+      required: true
+      example: "Admin iPhone 16"
+      selector:
+        text:

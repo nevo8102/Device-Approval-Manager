@@ -1,0 +1,23 @@
+# ==============================================================================
+# EXAMPLE ONLY — DO NOT OVERWRITE YOUR EXISTING configuration.yaml BLINDLY
+# Merge the `http:` block below into your Home Assistant configuration.yaml
+# AFTER you have approved your primary administrator device via the Gateway!
+# ==============================================================================
+
+http:
+  # Prevent LAN IP bypass!
+  # - 127.0.0.1 allows local host loopback ONLY.
+  # - 172.30.32.1 allows Home Assistant OS Supervisor health checks and the
+  #   Device Approval Security Gateway Add-on container ONLY.
+  # - Physical LAN interfaces (e.g. 192.168.x.x / eth0 / wlan0) will REFUSE
+  #   direct connections to port 8123.
+  server_host:
+    - 127.0.0.1
+    - 172.30.32.1
+  server_port: 8123
+
+  # Trust X-Forwarded-For headers sanitized and injected by the Security Gateway Add-on
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 127.0.0.1
+    - 172.30.32.0/23

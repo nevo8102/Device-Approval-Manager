@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.db
+*.db-wal
+*.db-shm
+secrets.json
+pki/
+.cli_secret
+.cli_url
+.DS_Store
+Thumbs.db

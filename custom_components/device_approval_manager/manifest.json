@@ -1,0 +1,14 @@
+{
+  "domain": "device_approval_manager",
+  "name": "Device Approval Manager",
+  "codeowners": ["@nevo8102"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom", "persistent_notification"],
+  "documentation": "https://github.com/nevo8102/Device-Approval-Manager",
+  "integration_type": "System",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/nevo8102/Device-Approval-Manager/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Device Approval Security Gateway",
+        "description": "Enter the internal Control API URL and HMAC secret configured in the Device Approval Security Gateway Add-on.",
+        "data": {
+          "control_url": "Gateway Control API URL",
+          "control_api_secret": "Control API HMAC Secret (min 24 chars)",
+          "notify_service": "Actionable Push Notification Service (e.g. notify.notify)",
+          "poll_interval_seconds": "Polling Interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to reach the Security Gateway Control API. Ensure the Add-on is running.",
+      "invalid_auth": "Control API HMAC signature rejected. Verify control_api_secret and system clock.",
+      "secret_too_short": "Control API secret must be at least 24 characters long.",
+      "unknown": "Unexpected error communicating with the Security Gateway."
+    },
+    "abort": {
+      "single_instance_allowed": "Device Approval Manager is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Device Approval Manager Options",
+        "data": {
+          "control_url": "Gateway Control API URL",
+          "notify_service": "Actionable Push Notification Service",
+          "poll_interval_seconds": "Polling Interval (seconds)"
+        }
+      }
+    }
+  }
+}
